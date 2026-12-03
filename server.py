@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
 MAX_PROMPT_CHARS = 200_000
 MAX_IMAGES = 12
-MODEL = os.environ.get("MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+MODEL = os.environ.get("MODEL") or DEFAULT_MODEL
 
 MOCK = False
 
@@ -733,7 +734,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    global MOCK
+    global MOCK, MODEL
     parser = argparse.ArgumentParser(description="Run DocuSense locally.")
     parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", 3000)))
     parser.add_argument("--host", default="127.0.0.1")
@@ -742,6 +743,9 @@ def main() -> None:
     args = parser.parse_args()
 
     load_dotenv()
+    # .env is read after import, so re-read MODEL here; otherwise a MODEL set in
+    # .env is silently ignored and the built-in default is used instead.
+    MODEL = os.environ.get("MODEL") or DEFAULT_MODEL
     MOCK = args.mock or os.environ.get("DOCUSENSE_MOCK") == "1"
 
     url = f"http://{args.host}:{args.port}/"

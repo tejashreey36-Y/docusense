@@ -60,7 +60,7 @@ python server.py
 
 ```ini
 GEMINI_API_KEY=your_key_here
-MODEL=gemini-2.5-flash          # optional
+MODEL=gemini-3.5-flash-lite      # optional
 RATE_LIMIT_PER_HOUR=30          # optional
 ```
 
@@ -144,7 +144,7 @@ not supported by the text.
 | Variable | Default | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | – | Required for real analysis. |
-| `MODEL` | `gemini-2.5-flash` | Any Gemini model that supports `generateContent`. |
+| `MODEL` | `gemini-3.5-flash-lite` | Any Gemini model that supports `generateContent`. |
 | `RATE_LIMIT_PER_HOUR` | `30` | Per-IP limit in the serverless function (best effort, per instance). |
 | `PORT` | `3000` | Local server only. |
 
